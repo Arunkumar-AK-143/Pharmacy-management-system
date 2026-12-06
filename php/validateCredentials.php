@@ -19,8 +19,8 @@
   function isAdmin() {
     require "db_connection.php";
     if($con) {
-      $username = $_GET["uname"];
-      $password = $_GET["pswd"];
+      $username = mysqli_real_escape_string($con, $_GET["uname"]);
+      $password = mysqli_real_escape_string($con, $_GET["pswd"]);
 
       $query = "SELECT * FROM admin_credentials WHERE USERNAME = '$username' AND PASSWORD = '$password'";
       $result = mysqli_query($con, $query);
@@ -41,12 +41,12 @@
   function storeAdminData() {
     require "db_connection.php";
     if($con) {
-      $pharmacy_name = $_GET["pharmacy_name"];
-      $address = $_GET["address"];
-      $email = $_GET["email"];
-      $contact_number = $_GET["contact_number"];
-      $username = $_GET["username"];
-      $password = $_GET["password"];
+      $pharmacy_name = mysqli_real_escape_string($con, $_GET["pharmacy_name"]);
+      $address = mysqli_real_escape_string($con, $_GET["address"]);
+      $email = mysqli_real_escape_string($con, $_GET["email"]);
+      $contact_number = mysqli_real_escape_string($con, $_GET["contact_number"]);
+      $username = mysqli_real_escape_string($con, $_GET["username"]);
+      $password = mysqli_real_escape_string($con, $_GET["password"]);
 
       $query = "INSERT INTO admin_credentials (PHARMACY_NAME, ADDRESS, EMAIL, CONTACT_NUMBER, USERNAME, PASSWORD, IS_LOGGED_IN) VALUES('$pharmacy_name', '$address', '$email', '$contact_number', '$username', '$password', 'false')";
       $result = mysqli_query($con, $query);
@@ -60,8 +60,8 @@
   function verifyEmailNumber() {
     require "db_connection.php";
     if($con) {
-      $email = $_GET["email"];
-      $contact_number = $_GET["contact_number"];
+      $email = mysqli_real_escape_string($con, $_GET["email"]);
+      $contact_number = mysqli_real_escape_string($con, $_GET["contact_number"]);
 
       $query = "SELECT * FROM admin_credentials WHERE EMAIL = '$email' AND CONTACT_NUMBER = '$contact_number'";
       $result = mysqli_query($con, $query);
@@ -76,10 +76,10 @@
   function updateUsernamePassword() {
     require "db_connection.php";
     if($con) {
-      $username = $_GET["username"];
-      $password = $_GET["password"];
-      $email = $_GET["email"];
-      $contact_number = $_GET["contact_number"];
+      $username = mysqli_real_escape_string($con, $_GET["username"]);
+      $password = mysqli_real_escape_string($con, $_GET["password"]);
+      $email = mysqli_real_escape_string($con, $_GET["email"]);
+      $contact_number = mysqli_real_escape_string($con, $_GET["contact_number"]);
 
       $query = "UPDATE admin_credentials SET USERNAME = '$username', PASSWORD = '$password' WHERE EMAIL = '$email' AND CONTACT_NUMBER = '$contact_number'";
       $result = mysqli_query($con, $query);
@@ -93,7 +93,7 @@
   function validatePassword() {
     require "db_connection.php";
     if($con) {
-      $password = $_GET["password"];
+      $password = mysqli_real_escape_string($con, $_GET["password"]);
 
       $query = "SELECT * FROM admin_credentials WHERE PASSWORD = '$password'";
       $result = mysqli_query($con, $query);
@@ -108,11 +108,11 @@
   function updateAdminInfo() {
     require "db_connection.php";
     if($con) {
-      $pharmacy_name = $_GET["pharmacy_name"];
-      $address = $_GET["address"];
-      $email = $_GET["email"];
-      $contact_number = $_GET["contact_number"];
-      $username = $_GET["username"];
+      $pharmacy_name = mysqli_real_escape_string($con, $_GET["pharmacy_name"]);
+      $address = mysqli_real_escape_string($con, $_GET["address"]);
+      $email = mysqli_real_escape_string($con, $_GET["email"]);
+      $contact_number = mysqli_real_escape_string($con, $_GET["contact_number"]);
+      $username = mysqli_real_escape_string($con, $_GET["username"]);
 
       $query = "UPDATE admin_credentials SET PHARMACY_NAME = '$pharmacy_name', ADDRESS = '$address', EMAIL = '$email', CONTACT_NUMBER = '$contact_number', USERNAME = '$username'";
       $result = mysqli_query($con, $query);
@@ -126,7 +126,7 @@
   function changePassword() {
     require "db_connection.php";
     if($con) {
-      $password = $_GET["password"];
+      $password = mysqli_real_escape_string($con, $_GET["password"]);
 
       $query = "UPDATE admin_credentials SET PASSWORD = '$password'";
       $result = mysqli_query($con, $query);
